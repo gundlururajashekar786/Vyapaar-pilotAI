@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Growth Technologies – WhatsApp Assistant for Clinics (MVP)</title>
+<style>
+:root{--ink:#0f2a2e;--muted:#4d6468;--bg:#f3f7f7;--card:#fff;--line:#d5e1e2;--green:#1b8a4b;--amber:#e39b2d;--bot:#e6f2ec;--me:#d8ecf5}
+@media (prefers-color-scheme:dark){:root{--ink:#e8f1f1;--muted:#9bb3b6;--bg:#0c1b1e;--card:#12282c;--line:#254046;--green:#3fc77a;--amber:#f0b04a;--bot:#173a2c;--me:#17364a}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Segoe UI",system-ui,-apple-system,Roboto,sans-serif}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+header{padding:56px 0 28px}
+h1{font-size:clamp(2rem,5vw,3.2rem);line-height:1.1;margin:0 0 14px;max-width:16em;font-weight:800;letter-spacing:-.02em}
+h2{font-size:1.5rem;margin:0 0 6px}
+p.lead{color:var(--muted);max-width:40em;margin:0}
+section{padding:34px 0;border-top:1px solid var(--line)}
+.demo{display:grid;grid-template-columns:1.2fr 1fr;gap:20px;margin-top:20px}
+@media(max-width:760px){.demo{grid-template-columns:1fr}}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.ph{padding:10px 14px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;font-weight:600}
+#log{height:320px;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:8px}
+.m{max-width:82%;padding:8px 12px;border-radius:12px;white-space:pre-wrap}
+.m.bot{background:var(--bot);align-self:flex-start}
+.m.me{background:var(--me);align-self:flex-end}
+.chips{display:flex;gap:6px;flex-wrap:wrap;padding:8px 14px 0}
+button,select,input{font:inherit;color:inherit}
+.chip,.send{border:1px solid var(--line);background:transparent;border-radius:999px;padding:4px 12px;cursor:pointer}
+.chip:hover,.send:hover{border-color:var(--green)}
+.row{display:flex;gap:8px;padding:12px 14px}
+input[type=text]{flex:1;min-width:0;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg)}
+.send{background:var(--green);color:#fff;border-color:var(--green);border-radius:8px;padding:8px 16px;font-weight:600}
+select{background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:3px 6px}
+:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+table{width:100%;border-collapse:collapse;font-size:.92rem}
+th,td{text-align:left;padding:8px 14px;border-bottom:1px solid var(--line)}
+.stats{display:flex;gap:18px;padding:12px 14px;border-bottom:1px solid var(--line)}
+.stats b{display:block;font-size:1.5rem}
+.stats span{color:var(--muted);font-size:.85rem}
+.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:18px}
+.plan{padding:18px;background:var(--card);border:1px solid var(--line);border-radius:10px}
+.plan.hot{border:2px solid var(--green)}
+.price{font-size:1.7rem;font-weight:800}
+.plan ul{padding-left:18px;margin:10px 0 0;color:var(--muted)}
+.tl{margin-top:18px;border-left:3px solid var(--green);padding-left:18px}
+.tl div{margin-bottom:14px}
+.tl strong{display:block}
+.note{font-size:.88rem;color:var(--muted);margin-top:14px}
+#narr{padding:14px;max-height:300px;overflow-y:auto}
+#narr p{margin:0 0 10px;max-width:70ch}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 12px}
+.tabs button{border:1px solid var(--line);background:var(--card);border-radius:8px;padding:6px 14px;cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--green);color:#fff;border-color:var(--green)}
+nav{display:flex;gap:6px;flex-wrap:wrap;padding:18px 0;border-bottom:1px solid var(--line)}nav a{padding:5px 14px;border:1px solid var(--line);border-radius:8px;color:inherit;text-decoration:none;background:var(--card)}nav a[aria-current=page]{background:var(--green);border-color:var(--green);color:#fff}
+footer{padding:28px 0 48px;color:var(--muted);font-size:.88rem;border-top:1px solid var(--line)}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav aria-label='Project files'><a href='index.html' aria-current='page'>Demo</a><a href='requirements.html'>Requirements</a><a href='readme.html'>Readme</a><a href='tasks.html'>Tasks</a></nav>
+<header>
+  <h1>Never miss a patient enquiry on WhatsApp again.</h1>
+  <p class="lead">AI Growth Technologies builds a WhatsApp assistant for Hyderabad clinics. It answers questions in Telugu, Hindi and English, books appointments, and records every lead. This is the working MVP demo.</p>
+</header>
+
+<section id="demo">
+  <h2>Try the assistant</h2>
+  <p class="lead">Demo clinic: Sunrise Family Clinic. Replies here are rule-based, so the demo works offline with no API key. The live product would add an LLM that answers from each clinic’s own documents.</p>
+  <div class="demo">
+    <div class="panel">
+      <div class="ph"><span>Sunrise Family Clinic</span>
+        <label>Language <select id="lang" aria-label="Language"><option value="en">English</option><option value="te">తెలుగు</option><option value="hi">हिंदी</option></select></label></div>
+      <div id="log" aria-live="polite"></div>
+      <div class="chips" id="chips"></div>
+      <div class="row"><input type="text" id="msg" placeholder="Type a message" aria-label="Message"><button class="send" id="send">Send</button></div>
+    </div>
+    <div class="panel">
+      <div class="ph">Clinic dashboard</div>
+      <div class="stats"><div><b id="sEnq">0</b><span>Enquiries handled</span></div><div><b id="sBook">0</b><span>Bookings</span></div></div>
+      <table><thead><tr><th>Patient</th><th>Slot</th></tr></thead><tbody id="leads"><tr><td colspan="2" style="color:var(--muted)">No bookings yet. Book one in the chat.</td></tr></tbody></table>
+    </div>
+  </div>
+</section>
+
+<section id="narration">
+  <h2>Narration script</h2>
+  <p class="lead">Explains the clinic assistant: doctor appointments, fees, timings, emergency help and monthly plans. Pick a language, then read it or play it aloud. Voice playback depends on your device; if a language has no voice, use the text.</p>
+  <div class="tabs" id="ntabs">
+    <button data-l="en" aria-pressed="true">English</button><button data-l="hi" aria-pressed="false">हिन्दी</button><button data-l="te" aria-pressed="false">తెలుగు</button>
+    <button class="send" id="nplay">Play narration</button><button class="chip" id="nstop">Stop</button>
+  </div>
+  <div class="panel"><div id="narr"></div></div>
+  <p class="note">Fees, timings and the emergency number are demo values that each clinic sets. In an emergency, call 108 or 112.</p>
+</section>
+
+<section id="pricing">
+  <h2>Pricing (proposed assumptions)</h2>
+  <div class="plans">
+    <div class="plan"><div>Basic</div><div class="price">₹999<small>/month</small></div><ul><li>FAQ answers</li><li>Lead capture</li><li>1 language</li></ul></div>
+    <div class="plan hot"><div>Professional</div><div class="price">₹4,999<small>/month</small></div><ul><li>Appointment booking and reminders</li><li>3 languages</li><li>Dashboard</li></ul></div>
+    <div class="plan"><div>Enterprise</div><div class="price">₹19,999<small>/month</small></div><ul><li>Multiple branches</li><li>Custom workflows</li><li>Priority support</li></ul></div>
+  </div>
+  <p class="note">Prices are assumptions to test with real customers, not confirmed sales.</p>
+</section>
+
+<section id="plan">
+  <h2>90-day launch plan</h2>
+  <div class="tl">
+    <div><strong>Weeks 1–2: Validate</strong>Interview 20 clinic and institute owners. Offer free pilots to 3.</div>
+    <div><strong>Weeks 3–6: Build</strong>Ship the WhatsApp assistant, booking flow and dashboard for the pilot clinics.</div>
+    <div><strong>Weeks 7–8: Pilot</strong>Measure enquiries handled, bookings made and hours saved. Fix what breaks.</div>
+    <div><strong>Weeks 9–12: Charge</strong>Convert pilots to paid plans. Target 5–10 paying customers, a demo video and a case study.</div>
+  </div>
+  <p class="note">Next: approach angels and incubators once there are 25–50 customers and real revenue data. Funding and returns are never guaranteed.</p>
+</section>
+
+<footer>Built by Gundluru Rajasekhar · gundlururajashekar786@gmail.com · <a href="https://github.com/Gundlururajasekhar" style="color:inherit">GitHub</a></footer>
+</div>
+
+<script>
+var T={
+en:{hi:"Hello! Welcome to Sunrise Family Clinic. I can share timings, fees and book an appointment. How can I help?",
+ timing:"We are open Monday to Saturday, 9 AM to 8 PM. Sunday closed.",fees:"General consultation is ₹300. Follow-up within 7 days is free.",
+ book:"Sure. What is the patient’s name?",slot:"Thanks, {n}. Choose a slot:",done:"Booked: {n}, {s}. You will get a reminder on WhatsApp.",
+ other:"I can help with timings, fees and appointments. Try one of the buttons below.",emer:"In an emergency, call 108 for an ambulance or 112, or go to the nearest hospital. I cannot give medical advice. Clinic emergency number: set by each clinic.",chips:["Timings","Fees","Book appointment","Emergency"],slots:["Today 5 PM","Tomorrow 10 AM","Tomorrow 6 PM"]},
+te:{hi:"నమస్కారం! సన్‌రైజ్ ఫ్యామిలీ క్లినిక్‌కు స్వాగతం. సమయాలు, ఫీజులు చెప్పగలను, అపాయింట్‌మెంట్ బుక్ చేయగలను. ఎలా సహాయం చేయాలి?",
+ timing:"సోమవారం నుండి శనివారం వరకు ఉదయం 9 నుండి రాత్రి 8 వరకు తెరిచి ఉంటుంది. ఆదివారం సెలవు.",fees:"సాధారణ సంప్రదింపు ఫీజు ₹300. 7 రోజుల్లో ఫాలో-అప్ ఉచితం.",
+ book:"సరే. రోగి పేరు చెప్పండి?",slot:"ధన్యవాదాలు, {n}. స్లాట్ ఎంచుకోండి:",done:"బుక్ అయింది: {n}, {s}. వాట్సాప్‌లో రిమైండర్ వస్తుంది.",
+ other:"సమయాలు, ఫీజులు, అపాయింట్‌మెంట్ గురించి సహాయం చేయగలను. కింది బటన్లు ప్రయత్నించండి.",emer:"అత్యవసర పరిస్థితిలో అంబులెన్స్ కోసం 108 లేదా 112కు కాల్ చేయండి, లేదా సమీప ఆసుపత్రికి వెళ్లండి. నేను వైద్య సలహా ఇవ్వలేను. క్లినిక్ అత్యవసర నంబర్: ప్రతి క్లినిక్ నిర్ణయిస్తుంది.",chips:["సమయాలు","ఫీజులు","అపాయింట్‌మెంట్","అత్యవసరం"],slots:["ఈరోజు సాయంత్రం 5","రేపు ఉదయం 10","రేపు సాయంత్రం 6"]},
+hi:{hi:"नमस्ते! सनराइज फैमिली क्लिनिक में आपका स्वागत है। मैं समय, फीस बता सकता हूँ और अपॉइंटमेंट बुक कर सकता हूँ। कैसे मदद करूँ?",
+ timing:"सोमवार से शनिवार, सुबह 9 से रात 8 बजे तक खुला। रविवार बंद।",fees:"सामान्य परामर्श फीस ₹300 है। 7 दिनों में फॉलो-अप मुफ्त है।",
+ book:"ज़रूर। मरीज़ का नाम बताइए?",slot:"धन्यवाद, {n}। स्लॉट चुनिए:",done:"बुक हो गया: {n}, {s}। व्हाट्सएप पर रिमाइंडर मिलेगा।",
+ other:"मैं समय, फीस और अपॉइंटमेंट में मदद कर सकता हूँ। नीचे दिए बटन आज़माइए।",emer:"आपातकाल में एम्बुलेंस के लिए 108 या 112 पर कॉल करें, या नज़दीकी अस्पताल जाएँ। मैं चिकित्सा सलाह नहीं दे सकता। क्लिनिक का आपातकालीन नंबर: हर क्लिनिक तय करता है।",chips:["समय","फीस","अपॉइंटमेंट","आपातकाल"],slots:["आज शाम 5","कल सुबह 10","कल शाम 6"]}
+};
+var lang="en",state="idle",name="",enq=0,book=0;
+var log=document.getElementById("log"),chips=document.getElementById("chips"),msg=document.getElementById("msg");
+function add(t,who){var d=document.createElement("div");d.className="m "+who;d.textContent=t;log.appendChild(d);log.scrollTop=log.scrollHeight}
+function setChips(list,fn){chips.innerHTML="";list.forEach(function(x,i){var b=document.createElement("button");b.className="chip";b.textContent=x;b.onclick=function(){fn(x,i)};chips.appendChild(b)})}
+function menu(){state="idle";setChips(T[lang].chips,function(x,i){handle(x,i)})}
+function reply(t){enq++;document.getElementById("sEnq").textContent=enq;add(t,"bot")}
+function handle(text,idx){
+  var L=T[lang];add(text,"me");
+  if(state==="name"){name=text;state="slot";reply(L.slot.replace("{n}",name));setChips(L.slots,function(s){pick(s)});return}
+  var t=text.toLowerCase(),i=idx;
+  if(i===undefined){
+    if(/time|open|hour|సమయ|समय/.test(t))i=0;else if(/fee|cost|price|ఫీజ|फीस/.test(t))i=1;else if(/book|appoint|అపాయింట్|अपॉइंट/.test(t))i=2;else if(/emergenc|ambulance|అత్యవసర|आपात|इमरजेंसी/.test(t))i=3;}
+  if(i===0){reply(L.timing);menu()}
+  else if(i===1){reply(L.fees);menu()}
+  else if(i===3){reply(L.emer);menu()}
+  else if(i===2){state="name";chips.innerHTML="";reply(L.book)}
+  else{reply(L.other);menu()}
+}
+function pick(s){
+  add(s,"me");reply(T[lang].done.replace("{n}",name).replace("{s}",s));book++;
+  document.getElementById("sBook").textContent=book;
+  var tb=document.getElementById("leads");if(book===1)tb.innerHTML="";
+  var tr=document.createElement("tr"),a=document.createElement("td"),b=document.createElement("td");
+  a.textContent=name;b.textContent=s;tr.appendChild(a);tr.appendChild(b);tb.appendChild(tr);menu();
+}
+function start(){log.innerHTML="";state="idle";add(T[lang].hi,"bot");menu()}
+document.getElementById("lang").onchange=function(e){lang=e.target.value;start()};
+document.getElementById("send").onclick=function(){var v=msg.value.trim();if(v){msg.value="";handle(v)}};
+msg.onkeydown=function(e){if(e.key==="Enter")document.getElementById("send").click()};
+var N={"en": ["Welcome to AI Growth Technologies. Our WhatsApp assistant helps clinics answer patients at any hour, in English, Hindi or Telugu.", "To book a doctor’s appointment, the patient sends a message, shares the patient’s name, and picks a convenient slot. The patient gets a confirmation, and with the Professional plan, a reminder as well.", "For fees, the assistant shares the consultation charges. In our demo clinic, a general consultation is ₹300, and a follow-up within seven days is free. For timings, it shares the opening hours. In the demo, the clinic is open Monday to Saturday, 9 AM to 8 PM, and closed on Sunday.", "In an emergency, the assistant does not give medical advice. It tells the patient to call 108 for an ambulance or 112, or to go to the nearest hospital, and it shares the clinic’s emergency contact number.", "Clinics can subscribe month by month. The Basic plan is ₹999 a month, with answers to common questions and lead capture. The Professional plan is ₹4,999 a month and adds appointment booking, reminders, three languages and a dashboard. The Enterprise plan is ₹19,999 a month, for multiple branches, custom workflows and priority support. These prices are proposals that we are testing with real clinics.", "Thank you. Let us help your clinic never miss a patient."], "hi": ["AI Growth Technologies में आपका स्वागत है। हमारा व्हाट्सएप असिस्टेंट क्लिनिक को किसी भी समय, हिंदी, अंग्रेज़ी या तेलुगु में मरीज़ों को जवाब देने में मदद करता है।", "डॉक्टर के अपॉइंटमेंट के लिए मरीज़ संदेश भेजता है, अपना नाम बताता है और अपनी सुविधा का स्लॉट चुनता है। मरीज़ को पुष्टि मिलती है, और प्रोफेशनल प्लान में रिमाइंडर भी मिलता है।", "फीस के बारे में असिस्टेंट परामर्श शुल्क बताता है। हमारे डेमो क्लिनिक में सामान्य परामर्श ₹300 है, और सात दिनों के भीतर फॉलो-अप मुफ़्त है। समय के बारे में वह क्लिनिक के खुलने का समय बताता है। डेमो में क्लिनिक सोमवार से शनिवार, सुबह 9 से रात 8 बजे तक खुला रहता है, और रविवार को बंद रहता है।", "आपातकाल में असिस्टेंट चिकित्सा सलाह नहीं देता। वह मरीज़ को एम्बुलेंस के लिए 108 या 112 पर कॉल करने, या नज़दीकी अस्पताल जाने के लिए कहता है, और क्लिनिक का आपातकालीन संपर्क नंबर देता है।", "क्लिनिक एक-एक महीने के लिए सब्सक्राइब कर सकते हैं। बेसिक प्लान ₹999 प्रति माह है, जिसमें सामान्य सवालों के जवाब और लीड कैप्चर मिलता है। प्रोफेशनल प्लान ₹4,999 प्रति माह है, जिसमें अपॉइंटमेंट बुकिंग, रिमाइंडर, तीन भाषाएँ और डैशबोर्ड जुड़ते हैं। एंटरप्राइज़ प्लान ₹19,999 प्रति माह है, जो कई शाखाओं, कस्टम वर्कफ़्लो और प्राथमिकता सहायता के लिए है। ये कीमतें प्रस्ताव हैं, जिन्हें हम असली क्लिनिकों के साथ परख रहे हैं।", "धन्यवाद। आइए, आपके क्लिनिक का कोई भी मरीज़ छूटने न पाए।"], "te": ["AI Growth Technologies కు స్వాగతం. మా వాట్సాప్ అసిస్టెంట్ క్లినిక్‌లు ఏ సమయంలోనైనా, తెలుగు, హిందీ లేదా ఇంగ్లీష్‌లో రోగులకు సమాధానం ఇవ్వడానికి సహాయపడుతుంది.", "డాక్టర్ అపాయింట్‌మెంట్ కోసం రోగి సందేశం పంపి, తన పేరు చెప్పి, తనకు అనుకూలమైన స్లాట్ ఎంచుకుంటారు. రోగికి నిర్ధారణ వస్తుంది, ప్రొఫెషనల్ ప్లాన్‌లో రిమైండర్ కూడా వస్తుంది.", "ఫీజుల గురించి అడిగితే అసిస్టెంట్ సంప్రదింపు ఛార్జీలు చెబుతుంది. మా డెమో క్లినిక్‌లో సాధారణ సంప్రదింపు ₹300, ఏడు రోజుల్లో ఫాలో-అప్ ఉచితం. సమయాల గురించి అడిగితే క్లినిక్ తెరిచే వేళలు చెబుతుంది. డెమోలో క్లినిక్ సోమవారం నుండి శనివారం వరకు ఉదయం 9 నుండి రాత్రి 8 వరకు తెరిచి ఉంటుంది, ఆదివారం సెలవు.", "అత్యవసర పరిస్థితిలో అసిస్టెంట్ వైద్య సలహా ఇవ్వదు. అంబులెన్స్ కోసం 108 లేదా 112కు కాల్ చేయమని, లేదా సమీప ఆసుపత్రికి వెళ్లమని రోగికి చెబుతుంది, క్లినిక్ అత్యవసర సంప్రదింపు నంబర్ ఇస్తుంది.", "క్లినిక్‌లు నెల నెలా సబ్‌స్క్రైబ్ చేసుకోవచ్చు. బేసిక్ ప్లాన్ నెలకు ₹999, సాధారణ ప్రశ్నలకు సమాధానాలు మరియు లీడ్ క్యాప్చర్‌తో. ప్రొఫెషనల్ ప్లాన్ నెలకు ₹4,999, అపాయింట్‌మెంట్ బుకింగ్, రిమైండర్లు, మూడు భాషలు మరియు డ్యాష్‌బోర్డ్ అదనంగా. ఎంటర్‌ప్రైజ్ ప్లాన్ నెలకు ₹19,999, అనేక శాఖలు, కస్టమ్ వర్క్‌ఫ్లోలు మరియు ప్రాధాన్య సహాయం కోసం. ఈ ధరలు ప్రతిపాదనలు, వీటిని మేము నిజమైన క్లినిక్‌లతో పరీక్షిస్తున్నాము.", "ధన్యవాదాలు. మీ క్లినిక్ ఏ రోగినీ కోల్పోకుండా మేము సహాయం చేస్తాము."]},nl="en",V={en:"en-IN",hi:"hi-IN",te:"te-IN"};
+function showN(){var d=document.getElementById("narr");d.innerHTML="";d.lang=nl;N[nl].forEach(function(x){var p=document.createElement("p");p.textContent=x;d.appendChild(p)});
+  document.querySelectorAll("#ntabs [data-l]").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.l===nl)})}
+function stopN(){if(window.speechSynthesis)speechSynthesis.cancel()}
+document.querySelectorAll("#ntabs [data-l]").forEach(function(b){b.onclick=function(){nl=b.dataset.l;stopN();showN()}});
+document.getElementById("nstop").onclick=stopN;
+document.getElementById("nplay").onclick=function(){
+  if(!window.speechSynthesis){alert("Voice playback is not supported on this browser.");return}
+  stopN();N[nl].forEach(function(x){var u=new SpeechSynthesisUtterance(x);u.lang=V[nl];speechSynthesis.speak(u)})};
+showN();
+start();
+</script>
+</body>
+</html>
